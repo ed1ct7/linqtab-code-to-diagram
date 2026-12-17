@@ -1,0 +1,18 @@
+/// Workspace organization
+model Organization {
+  id       Int       @id @default(autoincrement())
+  name     String
+  projects Project[]
+
+  @@map("organizations")
+}
+
+/// Project entity
+model Project {
+  id             Int          @id @default(autoincrement())
+  orgId          Int          @map("org_id")
+  organization   Organization @relation(fields: [orgId], references: [id])
+  title          String
+
+  @@map("projects")
+}

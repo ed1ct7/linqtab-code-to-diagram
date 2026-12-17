@@ -1,0 +1,75 @@
+{
+  "name": "Architecture Map",
+  "blocks": [
+    {
+      "source": {
+        "path": "apps",
+        "name": "layer:apps"
+      },
+      "title": "Apps",
+      "description": "Applications (`apps/*`)",
+      "children": [
+        {
+          "source": {
+            "path": "apps/api",
+            "name": "apps:apps/api"
+          },
+          "title": "api",
+          "description": "HTTP API server\n\n12 files (TypeScript)"
+        },
+        {
+          "source": {
+            "path": "apps/web",
+            "name": "apps:apps/web"
+          },
+          "title": "web",
+          "description": "Web frontend client\n\n24 files (TypeScript)"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "packages",
+        "name": "layer:packages"
+      },
+      "title": "Packages",
+      "description": "Workspace packages (`packages/*`)",
+      "children": [
+        {
+          "source": {
+            "path": "packages/shared",
+            "name": "packages:packages/shared"
+          },
+          "title": "shared",
+          "description": "Shared DTO schemas and validation\n\n6 files (TypeScript)"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": {
+        "path": "apps/api",
+        "name": "apps:apps/api"
+      },
+      "to": {
+        "path": "packages/shared",
+        "name": "packages:packages/shared"
+      },
+      "label": "CreateOrderDto +1",
+      "description": "**Imports (2):**\n- `src/routes/orders.ts` → `src/index.ts` (`CreateOrderDto`, `OrderStatus`)"
+    },
+    {
+      "from": {
+        "path": "apps/web",
+        "name": "apps:apps/web"
+      },
+      "to": {
+        "path": "packages/shared",
+        "name": "packages:packages/shared"
+      },
+      "label": "OrderStatus",
+      "description": "**Imports (1):**\n- `src/pages/Orders.tsx` → `src/index.ts` (`OrderStatus`)"
+    }
+  ]
+}

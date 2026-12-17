@@ -1,0 +1,12 @@
+{
+  "name": "Acme Architecture",
+  "roots": ["packages", "apps/api/src/modules"],
+  "subsystems": [
+    {
+      "id": "business",
+      "title": "Business Modules",
+      "description": "Core API features",
+      "modules": ["auth", "orders"]
+    }
+  ]
+}

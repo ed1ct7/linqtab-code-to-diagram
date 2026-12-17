@@ -1,0 +1,75 @@
+{
+  "name": "DB Schema",
+  "setKey": "db-tables",
+  "blocks": [
+    {
+      "source": {
+        "path": "db/schema.sql",
+        "name": "users"
+      },
+      "title": "users",
+      "typeKey": "db-table",
+      "description": "Registered user accounts",
+      "rows": [
+        {
+          "section": "Columns",
+          "text": "id",
+          "mark": "PK"
+        },
+        {
+          "section": "Columns",
+          "text": "email"
+        },
+        {
+          "section": "Columns",
+          "text": "created_at"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "db/schema.sql",
+        "name": "projects"
+      },
+      "title": "projects",
+      "typeKey": "db-table",
+      "rows": [
+        {
+          "section": "Columns",
+          "text": "id",
+          "mark": "PK"
+        },
+        {
+          "section": "Columns",
+          "text": "owner_id",
+          "mark": "FK"
+        },
+        {
+          "section": "Columns",
+          "text": "name"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": {
+        "path": "db/schema.sql",
+        "name": "projects"
+      },
+      "to": {
+        "path": "db/schema.sql",
+        "name": "users"
+      },
+      "kindKey": "db-references",
+      "fromRow": {
+        "section": "Columns",
+        "text": "owner_id"
+      },
+      "toRow": {
+        "section": "Columns",
+        "text": "id"
+      }
+    }
+  ]
+}

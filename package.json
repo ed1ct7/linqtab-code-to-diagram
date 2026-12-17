@@ -1,0 +1,44 @@
+{
+  "name": "linqtab-code-to-diagram",
+  "version": "0.1.0",
+  "description": "Zero-dependency CLI to extract repository architecture and database schemas into Linqtab interactive diagrams via MCP or Public API.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/ed1ct7/linqtab-code-to-diagram#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ed1ct7/linqtab-code-to-diagram.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ed1ct7/linqtab-code-to-diagram/issues"
+  },
+  "bin": {
+    "linqtab-code-to-diagram": "./bin/cli.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "examples",
+    "README.md",
+    "README.ru.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "linqtab",
+    "mcp",
+    "architecture",
+    "diagram",
+    "code-to-diagram",
+    "er-diagram",
+    "claude-code",
+    "cursor",
+    "codex"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
